@@ -1,0 +1,144 @@
+/*!****************************!*\
+  !*** css ./src/styles.css ***!
+  \****************************/
+body {
+    margin: 0;
+    background-color: white;
+    color: black;
+}
+
+#nav {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto 1fr;
+    column-gap: 20px;
+    background-color: rgb(110, 255, 255);
+    margin-bottom: 10px;
+    border-bottom: 1px solid black;
+}
+
+.title {
+    grid-column: 1;
+    padding: 10px;
+    justify-self: start;
+    background-color: rgb(0, 182, 182);
+}
+
+.one-p,
+.two-p,
+.setup {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.one-p:hover,
+.two-p:hover,
+.setup:hover,
+.one-p.active,
+.two-p.active,
+.setup.active {
+    background-color: rgb(0, 182, 182);
+}
+
+#boards {
+    display: flex;
+    gap: 10px;
+    justify-content: space-around;
+}
+
+#left-board,
+#right-board {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+    width: fit-content;
+}
+
+.space {
+    box-sizing: border-box;
+    height: 40px;
+    width: 40px;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+}
+
+.ship {
+    background-color: blue;
+}
+
+.hit {
+    background-color: red;
+}
+
+.miss {
+    background-color: grey;
+}
+
+.hidden {
+    background-color: black;
+}
+
+.info {
+    color: red;
+}
+
+#info { 
+    text-align: center;
+}
+#under-boards {
+    display: flex;
+    gap: 10px;
+    justify-content: space-around;
+}
+
+#left-under,
+#right-under {
+    text-align: center;
+    width: 401px;
+}
+
+#buttons {
+    display: flex;
+    justify-content: center;
+}
+
+#ships {
+
+}
+
+#one-p-mode,
+#two-p-mode {
+    cursor: pointer;
+    border: 1px solid black;
+    padding: 10px;
+}
+
+#one-p-mode:hover,
+#two-p-mode:hover,
+#one-p-mode.active,
+#two-p-mode.active {
+    background-color: rgb(110, 255, 110);
+}
+
+#modal[open] {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 10px;
+    row-gap: 5px;
+}
+
+#modes {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    
+}
+
+#submit {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+.invalid {
+    border: 2px solid red;
+}
