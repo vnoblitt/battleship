@@ -1,6 +1,7 @@
 class Ship {
-    constructor(length, hits=0, sunk=false) {
+    constructor(length, head, hits=0, sunk=false) {
         this.length = length;
+        this.head = head;
         this.hits = hits;
         this.sunk = sunk;
     }

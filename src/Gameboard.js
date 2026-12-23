@@ -1,3 +1,5 @@
+import { Ship } from "./Ship.js";
+
 class Gameboard {
     constructor() {
         let row;
@@ -17,20 +19,131 @@ class Gameboard {
         return this.board
     }
 
+    drawBoard(div, showShips) {
+        div.innerHTML = ""
+        for(let square of this.board) {
+            const space = document.createElement("div")
+            space.id = square.position;
+            space.classList.add("space")
+            if(square.ship !== null) {
+                if(square.shot) {
+                    space.classList.add("hit")
+                } else if(showShips) {
+                    space.classList.add("ship")
+                    space.draggable = true;
+                }
+            } else if(square.shot) {
+                space.classList.add("miss")
+            }
+            div.append(space)
+        }
+    }
+
     getSpaceIndex(position) {
         const space = this.board.find((space) => space.position == position)
         return this.board.indexOf(space)
     }
     
-    placeShip(length, space) {
-        
+    shipAt(position) {
+        const space = this.board.find((space) => space.position == position)
+
+        if(space.ship === null) {
+            return null
+        } else {
+            return space.ship
+        }
+    }
+
+    placeShipHorizontally(length, position) {
+        let space = this.board.find((space) => space.position == position)
+        let index = this.getSpaceIndex(space.position)
+        const ship = new Ship(length, position);
+
+        if(this.checkEmptyHorizontal(length, position)) {
+            for(let i = 0; i < length; i++) {
+                space.ship = ship;
+                index++;
+                space = this.board[index]
+            }
+            return ship;
+        } 
+        else return undefined;
+    }
+
+    placeShipVertically(length, position) {
+        let space = this.board.find((space) => space.position == position)
+        let index = this.getSpaceIndex(space.position)
+        const ship = new Ship(length);
+
+        if(this.checkEmptyVertical(length, position)) {
+            for(let i = 0; i < length; i++) {
+                space.ship = ship;
+                index += 10;
+                if(i + 1 === length) {
+                    continue
+                }
+                space = this.board[index]
+            }
+            return ship;
+        } 
+        else return undefined;
+    }
+    checkEmptyHorizontal(length, position) {
+        let space = this.board.find((space) => space.position == position)
+        let index = this.getSpaceIndex(space.position)
+        const row = space.position.at(0)
+        for(let i = 0; i < length; i++) {
+            if(!space || space.ship !== null || row !== space.position.at(0)) {
+                return false
+            }
+            index++;
+            space = this.board[index]
+        }
+        return true
+    }
+
+    checkEmptyVertical(length, position) {
+        let space = this.board.find((space) => space.position == position)
+        let index = this.getSpaceIndex(space.position)
+        const column = space.position.slice(1)
+        const max = this.board.length
+
+        for(let i = 0; i < length; i++) {
+            if(!space || space.ship !== null || column !== space.position.slice(1)) {
+                return false
+            }
+            index += 10
+            if(i + 1 === length) {
+                continue
+            } else if(index >= max) {
+                return false
+            }
+            space = this.board[index]
+        }
+        return true
+    }
+
+    receiveAttack(position) {
+        const space = this.board.find((space) => space.position == position)
+        if(space.shot) {
+            // if the space has already been shot it should throw an error
+            return "Already shot"
+        } else {
+            space.shot = true
+            if(space.ship !== null) {
+                space.ship.hit()
+                return 'hit'
+            } else return 'miss'
+            // hit should probably be true and miss false.
+        }
     }
 }
 
 class Space {
     constructor(position) {
         this.position = position;
-        this.hit = false;
+        this.shot = false;
+        this.ship = null;
     }
 }
 

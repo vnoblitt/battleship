@@ -7,6 +7,42 @@
     <title>Document</title>
 </head>
 <body>
-    <div id="content"></div>
+    <div id="nav">
+        <div class="title">Battleship</div>
+        <div class="one-p">vs Computer</div>
+        <div class="two-p">vs Player</div>
+        <div class="setup active">Setup</div>
+    </div>
+    <div id="boards">
+        <div id="left-board"></div>
+        <div id="right-board"></div>
+    </div>
+    <div id="under-boards">
+        <div id="left-under"></div>
+        <div id="right-under"></div>
+    </div>
+    <div id="info">
+        <div id="player-info"></div>
+        <div id="game-info" class="info"></div>
+    </div>
+    <div id="buttons">
+        <button id="hide-show">Hide</button>
+        <button id="pass-turn">Pass</button>
+        <button id="reset">Reset</button>
+        <button id="orientation">Horizontal</button>
+    </div>
+    <div id="ships"></div>
+    <dialog id="modal">
+        <label for="p1-name">Player 1:</label>
+        <input type="text" id="p1-name" name="p1-name">
+        <label for="p2-name">Player 2:</label>
+        <input type="text" id="p2-name" name="p2-name" value="CPU">
+        <div id="modes">
+            <div id="one-p-mode" class="single mode-select active">Single Player</div>
+            <div id="two-p-mode" class="multi mode-select">Two Player</div>
+        </div>
+        <button id="submit">Submit</button>
+    </dialog>
+
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { experiments } from 'webpack';
 import { Gameboard } from './Gameboard'
 
 test('Gameboard is an array', () => {
@@ -29,3 +30,27 @@ test('J10 is the last space', () => {
     const gameboard = new Gameboard();
     expect(gameboard.getSpaceIndex('J10')).toBe(gameboard.getBoard().length-1);
 });
+/*
+test('placeShip works as intended', () => {
+    const gameboard = new Gameboard();
+    expect(gameboard.placeShip(2, 'vert', 'A1')).toBe('A1')
+});
+*/
+test('Ships check if they have horizontal room before placing', () => {
+    const gameboard = new Gameboard();
+    const index = gameboard.getSpaceIndex('A4')
+    gameboard.board[index+1].ship = true
+    expect(gameboard.checkEmptyHorizontal(7, 'A4')).toBe(false);
+});
+
+test('Ships check if they have vertical room before placing', () => {
+    const gameboard = new Gameboard();
+    expect(gameboard.checkEmptyVertical(8, 'C10')).toBe(true);
+});
+
+test('Ship placement works horizontally', () => {
+    const gameboard = new Gameboard();
+    const twoHitBoat = gameboard.placeShipHorizontally(2, 'A1');
+    twoHitBoat.hit()
+    expect(gameboard.getBoard()[1].ship.hits).toBe(1)
+})
