@@ -13,29 +13,29 @@ class Gameboard {
         }
 
         this.board = board
+        this.ships = 0
     }
 
     getBoard() {
         return this.board
     }
 
-    drawBoard(div, showShips) {
-        div.innerHTML = ""
-        for(let square of this.board) {
-            const space = document.createElement("div")
-            space.id = square.position;
-            space.classList.add("space")
-            if(square.ship !== null) {
-                if(square.shot) {
-                    space.classList.add("hit")
-                } else if(showShips) {
-                    space.classList.add("ship")
-                    space.draggable = true;
-                }
-            } else if(square.shot) {
-                space.classList.add("miss")
+    allSunk() {
+        return this.ships === 0
+    }
+     
+    getSquareState(space, revealShips) {
+        if(space.shot) {
+            if(space.ship !== null) {
+                return 'hit'
+            } else {
+                return 'miss'
             }
-            div.append(space)
+        }
+        if(space.ship !== null && revealShips) {
+            return 'ship'
+        } else {
+            return 'empty'
         }
     }
 
@@ -65,6 +65,7 @@ class Gameboard {
                 index++;
                 space = this.board[index]
             }
+            this.ships += 1
             return ship;
         } 
         else return undefined;
@@ -73,7 +74,7 @@ class Gameboard {
     placeShipVertically(length, position) {
         let space = this.board.find((space) => space.position == position)
         let index = this.getSpaceIndex(space.position)
-        const ship = new Ship(length);
+        const ship = new Ship(length, position);
 
         if(this.checkEmptyVertical(length, position)) {
             for(let i = 0; i < length; i++) {
@@ -84,10 +85,12 @@ class Gameboard {
                 }
                 space = this.board[index]
             }
+            this.ships += 1
             return ship;
         } 
         else return undefined;
     }
+
     checkEmptyHorizontal(length, position) {
         let space = this.board.find((space) => space.position == position)
         let index = this.getSpaceIndex(space.position)
@@ -132,9 +135,29 @@ class Gameboard {
             space.shot = true
             if(space.ship !== null) {
                 space.ship.hit()
+                if(space.ship.isSunk()) {
+                    this.ships -= 1;
+                }
                 return 'hit'
             } else return 'miss'
             // hit should probably be true and miss false.
+        }
+    }
+
+    randomizeBoard(shipsToPlace) {
+        const shipLengths = [5, 4, 3, 3, 2];
+        for(let i = 0; i < shipsToPlace; i++) {
+            let placed = false;
+            while(!placed) {
+                const position = this.getBoard()[Math.floor(Math.random() * 100)].position;
+                let ship;
+                if(Math.random() < 0.5) {
+                    ship = this.placeShipHorizontally(shipLengths[i], position);
+                } else {
+                    ship = this.placeShipVertically(shipLengths[i], position);
+                }
+                placed = ship !== undefined;
+            }
         }
     }
 }

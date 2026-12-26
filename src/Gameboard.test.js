@@ -1,4 +1,3 @@
-import { experiments } from 'webpack';
 import { Gameboard } from './Gameboard'
 
 test('Gameboard is an array', () => {
@@ -53,4 +52,10 @@ test('Ship placement works horizontally', () => {
     const twoHitBoat = gameboard.placeShipHorizontally(2, 'A1');
     twoHitBoat.hit()
     expect(gameboard.getBoard()[1].ship.hits).toBe(1)
+})
+
+test('If there are multiple ships remaining allSunk returns false', () => {
+    const gameboard = new Gameboard();
+    const twoHitBoat = gameboard.placeShipHorizontally(2, 'A1');
+    expect(gameboard.allSunk()).toBe(false)
 })

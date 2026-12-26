@@ -1,18 +1,21 @@
 import { Gameboard } from "./Gameboard.js";
 
 class Player {
-    constructor(playerName, ships, type, div) {
+    constructor(playerName, ships, type) {
         this.playerName = playerName;
         this.ships = ships;
         this.type = type;
-        this.div = div;
         this.gameboard = new Gameboard();
         this.moves = []
         this.setup = false
     }
 
-    drawBoard(div, showShips) {
-        this.gameboard.drawBoard(div, showShips)
+    clearBoard() {
+        this.gameboard = new Gameboard();
+    }
+
+    allSunk() {
+        return this.gameboard.allSunk()
     }
 
     shipsRemaining() {
