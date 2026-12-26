@@ -4,32 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="module" src="index.mjs"></script><link rel="stylesheet" href="index.css">
-    <title>Document</title>
+    <title>Battleship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="nav">
         <div class="title">Battleship</div>
-        <div class="one-p">vs Computer</div>
-        <div class="two-p">vs Player</div>
-        <div class="setup active">Setup</div>
+        <div id="player-info"></div>
     </div>
-    <div id="boards">
-        <div id="left-board"></div>
-        <div id="right-board"></div>
-    </div>
-    <div id="under-boards">
-        <div id="left-under"></div>
-        <div id="right-under"></div>
+    <div id="middle">
+        <div id="boards">
+            <div id="left-board"></div>
+            <div id="right-board"></div>
+        </div>
+        <div id="under-boards">
+            <div id="left-under"></div>
+            <div id="right-under"></div>
+        </div>
     </div>
     <div id="info">
-        <div id="player-info"></div>
+        
         <div id="game-info" class="info"></div>
     </div>
     <div id="buttons">
         <button id="hide-show">Hide</button>
         <button id="pass-turn">Pass</button>
+        <button id="orientation">Orientation</button>
+        <button id="clear-board">Clear Board</button>
+        <button id="randomize">Randomize Ships</button>
         <button id="reset">Reset</button>
-        <button id="orientation">Horizontal</button>
     </div>
     <div id="ships"></div>
     <dialog id="modal">
